@@ -1,0 +1,79 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class CharitySeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        DB::table('charities')->insert([
+            [
+                'organization_id' => 1,
+                'charity_name' => 'Flood Relief Donation',
+                'charity_type' => 'Disaster Relief',
+                'charity_desc' => 'Collecting funds to support families affected by floods.',
+                'charity_date' => '2026-12-01',
+                'charity_hero' => 'charities/flood-relief.jpg',
+                'charity_target_fund' => 10000000,
+                'charity_total_fund' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'organization_id' => 1,
+                'charity_name' => 'Free Education Program',
+                'charity_type' => 'Education',
+                'charity_desc' => 'Providing school supplies for underprivileged students.',
+                'charity_date' => '2026-12-15',
+                'charity_hero' => 'charities/education.jpg',
+                'charity_target_fund' => 5000000,
+                'charity_total_fund' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'organization_id' => 2,
+                'charity_name' => 'Plant a Thousand Trees',
+                'charity_type' => 'Environment',
+                'charity_desc' => 'Raising funds for tree planting and environmental conservation.',
+                'charity_date' => '2026-12-20',
+                'charity_hero' => 'charities/tree-planting.jpg',
+                'charity_target_fund' => 7500000,
+                'charity_total_fund' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'organization_id' => 2,
+                'charity_name' => 'Ocean Cleanup Project',
+                'charity_type' => 'Environment',
+                'charity_desc' => 'Supporting beach cleanup and ocean waste reduction.',
+                'charity_date' => '2027-01-10',
+                'charity_hero' => 'charities/ocean-cleanup.jpg',
+                'charity_target_fund' => 8000000,
+                'charity_total_fund' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'organization_id' => 3,
+                'charity_name' => 'Children Food Program',
+                'charity_type' => 'Social Welfare',
+                'charity_desc' => 'Providing nutritious meals for children in need.',
+                'charity_date' => '2027-01-20',
+                'charity_hero' => 'charities/food-program.jpg',
+                'charity_target_fund' => 6000000,
+                'charity_total_fund' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+    }
+}
