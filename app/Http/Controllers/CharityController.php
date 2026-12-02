@@ -32,7 +32,21 @@ class CharityController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'organization_id' => 'required|integer|exists:organizations,organization_id',
+            'charity_name' => 'required|string|max:255',
+            'charity_type' => 'required|string|max:255',
+            'charity_desc' => 'nullable|string',
+            'charity_date' => 'required|date_format:Y-m-d',
+            'charity_hero' => 'nullable|string|max:255',
+            'charity_target_fund' => 'required|numeric|min:0|max:9999999999999.99|decimal:0,2',
+        ]);
+
+        $validated['charity_total_fund'] = 0;
+
+        $charity = Charity::create($validated);
+
+        return response()->json($charity, 201);
     }
 
     /**
@@ -60,7 +74,21 @@ class CharityController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $charity = Charity::findOrFail($id);
+
+        $validated = $request->validate([
+            'organization_id' => 'sometimes|required|integer|exists:organizations,organization_id',
+            'charity_name' => 'sometimes|required|string|max:255',
+            'charity_type' => 'sometimes|required|string|max:255',
+            'charity_desc' => 'sometimes|nullable|string',
+            'charity_date' => 'sometimes|required|date_format:Y-m-d',
+            'charity_hero' => 'sometimes|nullable|string|max:255',
+            'charity_target_fund' => 'sometimes|required|numeric|min:0|max:9999999999999.99|decimal:0,2',
+        ]);
+
+        $charity->update($validated);
+
+        return response()->json($charity);
     }
 
     /**
@@ -68,6 +96,18 @@ class CharityController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $charity = Charity::findOrFail($id);
+
+        if ($charity->contributors()->exists()) {
+            return response()->json([
+                'message' => 'Cannot delete a charity with existing contributions.'
+            ], 409);
+        }
+
+        $charity->delete();
+
+        return response()->json([
+            'message' => 'Charity deleted successfully'
+        ]);
     }
 }

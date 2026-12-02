@@ -29,8 +29,15 @@ class OrganizationController extends Controller
      */
     public function store(Request $request)
     {
-        $organization = Organization::with('charities')->FindOrFails($id);
-        return response()->json($organization);
+        $validated = $request->validate([
+            'organization_name' => 'required|string|max:255',
+            'organization_logo' => 'nullable|string|max:255',
+            'organization_desc' => 'nullable|string',
+        ]);
+
+        $organization = Organization::create($validated);
+
+        return response()->json($organization, 201);
     }
 
     /**
@@ -38,7 +45,10 @@ class OrganizationController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $organization = Organization::with('charities')
+            ->findOrFail($id);
+
+        return response()->json($organization);
     }
 
     /**
@@ -54,7 +64,17 @@ class OrganizationController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $organization = Organization::findOrFail($id);
+
+        $validated = $request->validate([
+            'organization_name' => 'sometimes|required|string|max:255',
+            'organization_logo' => 'sometimes|nullable|string|max:255',
+            'organization_desc' => 'sometimes|nullable|string',
+        ]);
+
+        $organization->update($validated);
+
+        return response()->json($organization);
     }
 
     /**
@@ -62,6 +82,18 @@ class OrganizationController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $organization = Organization::findOrFail($id);
+
+        if ($organization->charities()->exists()) {
+            return response()->json([
+                'message' => 'Cannot delete an organization with existing charities.'
+            ], 409);
+        }
+
+        $organization->delete();
+
+        return response()->json([
+            'message' => 'Organization deleted successfully'
+        ]);
     }
 }

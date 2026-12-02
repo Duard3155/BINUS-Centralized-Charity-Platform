@@ -9,6 +9,14 @@ class Contributor extends Model
 {
     protected $primaryKey = 'contribution_id';
 
+    protected $fillable = [
+        'student_id',
+        'charity_id',
+        'contributed_fund',
+        'payment_status',
+        'payment_method',
+    ];
+
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class, 'student_id', 'student_id');

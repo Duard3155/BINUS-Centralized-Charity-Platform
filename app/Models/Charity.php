@@ -10,6 +10,17 @@ class Charity extends Model
 {
     protected $primaryKey = 'charity_id';
 
+    protected $fillable = [
+        'organization_id',
+        'charity_name',
+        'charity_type',
+        'charity_desc',
+        'charity_date',
+        'charity_hero',
+        'charity_target_fund',
+        'charity_total_fund',
+    ];
+
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class, 'organization_id', 'organization_id');

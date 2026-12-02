@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ContributorSeeder extends Seeder
 {
@@ -86,5 +87,21 @@ class ContributorSeeder extends Seeder
                 'updated_at' => now(),
             ],
         ]);
-    }
+
+        $charities = DB::table('charities')->get();
+
+        foreach ($charities as $charity) {
+            $total = DB::table('contributors')
+                ->where('charity_id', $charity->charity_id)
+                ->where('payment_status', 'paid')
+                ->sum('contributed_fund');
+
+            DB::table('charities')
+                ->where('charity_id', $charity->charity_id)
+                ->update([
+                    'charity_total_fund' => $total,
+                    'updated_at' => now(),
+                ]);
+        }
+            }
 }
