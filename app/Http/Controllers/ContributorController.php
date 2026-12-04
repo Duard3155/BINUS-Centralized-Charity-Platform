@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Contributor;
 use App\Models\Charity;
+use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -128,6 +129,70 @@ class ContributorController extends Controller
                 'message' => 'Contribution deleted successfully'
             ]);
         });
+    }
+
+    public function paymentPage(string $id)
+    {
+        $charity = Charity::with('organization')->findOrFail($id);
+        $students = Student::orderBy('student_name')->get();
+
+        $breadcrumbs = [
+            [
+                'label' => $charity->charity_name,
+                'url' => route('charities.details', $charity->charity_id),
+            ],
+            [
+                'label' => 'Payment',
+                'url' => route('charities.payment', $charity->charity_id),
+            ],
+        ];
+
+        return view('Payment', compact('charity', 'students', 'breadcrumbs'));
+    }
+
+    public function processPayment(Request $request, string $id)
+    {
+        $charity = Charity::findOrFail($id);
+
+        $validated = $request->validate([
+            'student_id' => 'required|integer|exists:students,student_id',
+            'contributed_fund' => 'required|numeric|min:1000|max:9999999999999.99',
+            'payment_method' => 'required|in:Bank Transfer,E-Wallet,QRIS',
+        ]);
+
+        $contributor = DB::transaction(function () use ($validated, $charity) {
+            $contributor = Contributor::create([
+                'student_id' => $validated['student_id'],
+                'charity_id' => $charity->charity_id,
+                'contributed_fund' => $validated['contributed_fund'],
+                'payment_method' => $validated['payment_method'],
+                'payment_status' => 'paid', // Simulated instant payment for demo
+            ]);
+
+            $this->updateCharityTotal($charity->charity_id);
+
+            return $contributor;
+        });
+
+        return redirect()->route('contributions.receipt', $contributor->contribution_id);
+    }
+
+    public function receipt(string $id)
+    {
+        $contributor = Contributor::with(['student', 'charity.organization'])->findOrFail($id);
+
+        $breadcrumbs = [
+            [
+                'label' => $contributor->charity->charity_name,
+                'url' => route('charities.details', $contributor->charity->charity_id),
+            ],
+            [
+                'label' => 'Receipt',
+                'url' => route('contributions.receipt', $contributor->contribution_id),
+            ],
+        ];
+
+        return view('PaymentSuccess', compact('contributor', 'breadcrumbs'));
     }
 
     private function updateCharityTotal(int $charityId)

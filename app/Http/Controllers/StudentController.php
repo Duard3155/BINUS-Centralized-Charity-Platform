@@ -111,4 +111,66 @@ class StudentController extends Controller
             'message' => 'Student deleted successfully'
         ]);
     }
+
+    public function profile(Request $request)
+    {
+        $students = Student::orderBy('student_id')->get();
+
+        $activeId = $request->query(
+            'student_id',
+            session('active_student_id', $students->first()?->student_id)
+        );
+
+        if ($request->filled('student_id')) {
+            session(['active_student_id' => $activeId]);
+        }
+
+        $student = Student::with([
+            'contributors' => fn ($q) => $q->latest(),
+            'contributors.charity.organization',
+        ])->findOrFail($activeId);
+
+        $totalPaid = $student->contributors
+            ->where('payment_status', 'paid')
+            ->sum('contributed_fund');
+
+        $breadcrumbs = [
+            [
+                'label' => 'Profile',
+                'url' => route('profile'),
+            ],
+        ];
+
+        return view('Profile', compact('student', 'students', 'totalPaid', 'breadcrumbs'));
+    }
+
+    public function updateProfile(Request $request, string $id)
+    {
+        $student = Student::findOrFail($id);
+
+        $validated = $request->validate([
+            'student_name' => 'required|string|max:255',
+            'student_email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('students', 'student_email')->ignore($student->student_id, 'student_id'),
+            ],
+            'student_profile_file' => 'nullable|image|max:2048',
+        ]);
+
+        if ($request->hasFile('student_profile_file')) {
+            $validated['student_profile'] = $request->file('student_profile_file')->store('profiles', 'public');
+        }
+
+        $student->update([
+            'student_name' => $validated['student_name'],
+            'student_email' => $validated['student_email'],
+            'student_profile' => $validated['student_profile'] ?? $student->student_profile,
+        ]);
+
+        return redirect()
+            ->route('profile', ['student_id' => $student->student_id])
+            ->with('success', 'Profile updated successfully!');
+    }
 }
