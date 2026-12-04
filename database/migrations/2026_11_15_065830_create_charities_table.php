@@ -19,7 +19,8 @@ return new class extends Migration
             $table->string('charity_name');
             $table->string('charity_type');
             $table->text('charity_desc')->nullable();
-            $table->date('charity_date');
+            $table->date('charity_date_start');
+            $table->date('charity_date_end');
             $table->string('charity_hero')->nullable();
             $table->decimal('charity_target_fund', 15, 2)->default(0);
             $table->decimal('charity_total_fund', 15, 2)->default(0);
