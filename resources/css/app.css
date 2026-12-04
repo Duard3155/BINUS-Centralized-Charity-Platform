@@ -6,6 +6,672 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --font-serif: 'Lora', ui-serif, Georgia, Cambria,
+        'Times New Roman', Times, serif;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+:root {
+    color-scheme: light;
+
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8FAFC;
+    --bg-card: #FFFFFF;
+
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+
+    --border-color: #E5E7EB;
+
+    --button-bg: #2563EB;
+    --button-text: #FFFFFF;
+
+    --brand-blue: #00B8F1;
+    --brand-blue-dark: #007FA8;
+}
+/* LIGHT MODE */
+.header-actions img{
+    filter: none;
+}
+
+.breadcrumb-home img{
+    filter: invert(1);
+}
+
+
+
+
+/* =================================
+   DARK MODE
+================================= */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-primary: #21242a;
+    --bg-secondary: #282c32;
+    --bg-card: #2e3238;
+
+    --text-primary: #F9FAFB;
+    --text-secondary: #D1D5DB;
+
+    --border-color: #374151;
+
+    --button-bg: #c5d6f3;
+    --button-text: #FFFFFF;
+
+    --brand-blue: #1a1b1d;
+    --brand-blue-dark: #0e1416;
+}
+
+/* DARK MODE */
+:root[data-theme="dark"] .header-actions img,
+:root[data-theme="dark"] .breadcrumb-home img {
+    filter: invert(1);
+    
+}
+
+
+
+/* =================================
+   HEADER ICONS
+================================= */
+
+.theme-button {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.theme-button:hover {
+    background-color: var(--bg-secondary);
+}
+
+.theme-button img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.profile-button img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* ===========================
+   GENERAL
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+/* ===========================
+   HEADER - TOP SECTION
+=========================== */
+
+.site-header {
+    width: 100%;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.header-top {
+    min-height: 65px;
+    padding: 8px 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--bg-card);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-brand h1 {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.binus-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.powered-by {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.binus-logo {
+    width: 60px;
+    height: auto;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    padding: 2px 2px;
+    border-radius: 5px;
+}
+
+
+/* ===========================
+   HEADER - SEARCH AND PROFILE
+=========================== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+
+    width: 200px;
+    height: 36px;
+
+    border: 1.5px solid #555555;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.search-form input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    padding: 8px;
+    font-size: 13px;
+}
+
+.search-form button {
+    width: 35px;
+    height: 100%;
+
+    border: none;
+    background: var(--bg-card);
+    cursor: pointer;
+}
+
+.search-form button img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.profile-button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+}
+
+.profile-button img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+
+/* ===========================
+   HEADER - BREADCRUMB
+=========================== */
+
+.header-breadcrumb {
+    min-height: 28px;
+    padding: 5px 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: var(--brand-blue);
+    color: white;
+
+    font-size: 14px;
+}
+
+.header-breadcrumb a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: white;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.header-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.header-breadcrumb .breadcrumb-current {
+    font-weight: bold;
+}
+
+.breadcrumb-home img {
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+}
+
+.breadcrumb-separator {
+    color: white;
+}
+
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.site-footer {
+    width: 100%;
+    background-color: var(--brand-blue);
+    color: white;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 0.8fr;
+    gap: 35px;
+
+    padding: 25px 8%;
+}
+
+.footer-content h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    padding: 12px;
+    text-align: center;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-bottom p {
+    font-size: 12px;
+}
+
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.dashboard-container {
+    width: 100%;
+    padding: 30px 6%;
+}
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.dashboard-heading p {
+    margin-top: 5px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* ===========================
+   CHARITY LIST
+=========================== */
+
+.charity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* ===========================
+   CHARITY CARD
+=========================== */
+
+.charity-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    width: 100%;
+    padding: 22px;
+
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    transition: background-color 0.2s ease;
+}
+
+.charity-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.charity-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.charity-card-link:hover .charity-card {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* ===========================
+   LEFT: ORGANIZATION
+=========================== */
+
+.charity-organization {
+    width: 150px;
+    min-width: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+}
+
+.organization-logo {
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.organization-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.organization-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ===========================
+   RIGHT: CHARITY INFORMATION
+=========================== */
+
+.charity-information {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.charity-card-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.charity-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.charity-name {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.charity-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* ===========================
+   FUNDING PROGRESS
+=========================== */
+
+.charity-funding {
+    margin-top: 8px;
+}
+
+.funding-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.funding-collected {
+    color: #16A34A;
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+
+    background-color: var(--bg-secondary);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background-color: #16A34A;
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+.funding-target {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 7px;
+
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ===========================
+   EMPTY STATE
+=========================== */
+
+.empty-charity {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.empty-charity h3 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+@media (max-width: 768px) {
+
+    .header-brand h1 {
+        font-size: 20px;
+    }
+
+    .binus-logo {
+        width: 35px;
+    }
+
+    .search-form {
+        width: 140px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header-top {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .search-form {
+        flex: 1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-container {
+        padding: 20px 15px;
+    }
+
+    .charity-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .charity-organization {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .organization-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .charity-card-top {
+        justify-content: flex-start;
+    }
+
+    .charity-name {
+        font-size: 18px;
+    }
+}
+
+
+/* ===========================
+   MASTER LAYOUT
+=========================== */
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.page-container {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
 }

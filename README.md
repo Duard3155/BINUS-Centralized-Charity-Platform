@@ -13,21 +13,13 @@ Binus Centralized Charity Platform
 Table Relations:
 https://docs.google.com/document/d/1zXSMOtGaru2Mc7tcaSyE9tp-clX6MZah9u1dB4OcQ0E/edit?usp=sharing
 
-Extra:
+## How To Setup:
+Only for appearing the data so it can be seeded to your local phpmyadmin
 
-Terminal commands that were used for making the seeder, controller, and migrations files:
+1. php artisan migrate
 
-php artisan make:seeder StudentSeeder
-php artisan make:seeder OrganizationSeeder
-php artisan make:seeder CharitySeeder
-php artisan make:seeder ContributorSeeder
+2. php artisan db:seed
 
-php artisan make:controller StudentController --resource
-php artisan make:controller OrganizationController --resource
-php artisan make:controller CharityController --resource
-php artisan make:controller ContributorController --resource
+3. php artisan storage:link (connects those sample datas from public/storage to storage/app/public so it allows images to be accessed through the browser)
 
-php artisan make:model Student -m
-php artisan make:model Organization -m
-php artisan make:model Charity -m
-php artisan make:model Contributor -m
+the location for image samples like logo, student profile, and charity hero is on storage/public/charities, /profiles, /organizations

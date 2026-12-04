@@ -37,7 +37,8 @@ class CharityController extends Controller
             'charity_name' => 'required|string|max:255',
             'charity_type' => 'required|string|max:255',
             'charity_desc' => 'nullable|string',
-            'charity_date' => 'required|date_format:Y-m-d',
+            'charity_date_start' => 'required|date_format:Y-m-d',
+            'charity_date_end' => 'required|date_format:Y-m-d',
             'charity_hero' => 'nullable|string|max:255',
             'charity_target_fund' => 'required|numeric|min:0|max:9999999999999.99|decimal:0,2',
         ]);
@@ -81,7 +82,8 @@ class CharityController extends Controller
             'charity_name' => 'sometimes|required|string|max:255',
             'charity_type' => 'sometimes|required|string|max:255',
             'charity_desc' => 'sometimes|nullable|string',
-            'charity_date' => 'sometimes|required|date_format:Y-m-d',
+            'charity_date_start' => 'sometimes|required|date_format:Y-m-d',
+            'charity_date_end' => 'sometimes|required|date_format:Y-m-d',
             'charity_hero' => 'sometimes|nullable|string|max:255',
             'charity_target_fund' => 'sometimes|required|numeric|min:0|max:9999999999999.99|decimal:0,2',
         ]);
@@ -109,5 +111,41 @@ class CharityController extends Controller
         return response()->json([
             'message' => 'Charity deleted successfully'
         ]);
+    }
+
+    // Display the charity dashboard
+    public function dashboard(Request $request)
+    {
+        $charities = Charity::with('organization')
+            ->when($request->filled('q'), function ($query) use ($request) {
+
+                $keyword = $request->q;
+
+                $query->where(function ($q) use ($keyword) {
+                    $q->where('charity_name', 'LIKE', "%{$keyword}%")
+                      ->orWhere('charity_desc', 'LIKE', "%{$keyword}%");
+                });
+            })->latest()->get();
+
+        $breadcrumbs = [];
+
+        return view('Dashboard', compact('charities','breadcrumbs'));
+    }
+
+    // display individual charity details page
+    public function details(string $id){
+        $charity = Charity::with([
+            'organization',
+            'contributors.student'
+        ])->findOrFail($id);
+
+        $breadcrumbs = [
+            [
+                'label' => $charity->charity_name,
+                'url' => route('charities.details', $charity->charity_id)
+            ]
+        ];
+
+        return view('CharityDetails', compact('charity', 'breadcrumbs'));
     }
 }

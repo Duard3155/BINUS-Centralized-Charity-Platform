@@ -9,13 +9,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Charity extends Model
 {
     protected $primaryKey = 'charity_id';
+    protected $casts = [
+        'charity_date_start' => 'date',
+        'charity_date_end' => 'date',
+    ];
 
     protected $fillable = [
         'organization_id',
         'charity_name',
         'charity_type',
         'charity_desc',
-        'charity_date',
+        'charity_date_start',
+        'charity_date_end',
         'charity_hero',
         'charity_target_fund',
         'charity_total_fund',
