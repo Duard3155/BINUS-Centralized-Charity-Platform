@@ -131,10 +131,12 @@ class ContributorController extends Controller
         });
     }
 
+    /**
+     * Show the payment page for one charity.
+     */
     public function paymentPage(string $id)
     {
         $charity = Charity::with('organization')->findOrFail($id);
-        $students = Student::orderBy('student_name')->get();
 
         $breadcrumbs = [
             [
@@ -143,56 +145,64 @@ class ContributorController extends Controller
             ],
             [
                 'label' => 'Payment',
-                'url' => route('charities.payment', $charity->charity_id),
             ],
         ];
 
-        return view('Payment', compact('charity', 'students', 'breadcrumbs'));
+        return view('Payment', compact('charity', 'breadcrumbs'));
     }
 
+    /**
+     * Save a donation made from the payment page.
+     */
     public function processPayment(Request $request, string $id)
     {
         $charity = Charity::findOrFail($id);
 
         $validated = $request->validate([
-            'student_id' => 'required|integer|exists:students,student_id',
-            'contributed_fund' => 'required|numeric|min:1000|max:9999999999999.99',
-            'payment_method' => 'required|in:Bank Transfer,E-Wallet,QRIS',
+            'contributed_fund' => 'required|numeric|min:1000|max:1000000000',
+            'first_name' => 'required|string|max:100',
+            'last_name' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'phone' => ['required', 'regex:/^\+?[0-9\s\-]{8,20}$/'],
+            'message' => 'nullable|string|max:500',
+            'payment_method' => 'required|in:credit_card,gopay',
+        ], [
+            'contributed_fund.required' => 'Please choose or enter a donation amount.',
+            'contributed_fund.min' => 'The minimum donation is Rp1.000.',
+            'phone.regex' => 'Please enter a valid phone number.',
+            'payment_method.required' => 'Please choose how you will pay.',
         ]);
 
-        $contributor = DB::transaction(function () use ($validated, $charity) {
-            $contributor = Contributor::create([
-                'student_id' => $validated['student_id'],
+        // If the email belongs to a registered student, link the donation to them
+        $student = Student::where('student_email', $validated['email'])->first();
+
+        $methodNames = [
+            'credit_card' => 'Credit/Debit Card',
+            'gopay' => 'Gopay',
+        ];
+
+        DB::transaction(function () use ($validated, $charity, $student, $methodNames) {
+
+            Contributor::create([
+                'student_id' => $student?->student_id,
                 'charity_id' => $charity->charity_id,
                 'contributed_fund' => $validated['contributed_fund'],
-                'payment_method' => $validated['payment_method'],
-                'payment_status' => 'paid', // Simulated instant payment for demo
+                // No real payment gateway yet, so the donation is recorded as paid
+                'payment_status' => 'paid',
+                'payment_method' => $methodNames[$validated['payment_method']],
+                'donor_first_name' => $validated['first_name'],
+                'donor_last_name' => $validated['last_name'],
+                'donor_email' => $validated['email'],
+                'donor_phone' => $validated['phone'],
+                'donor_message' => $validated['message'] ?? null,
             ]);
 
             $this->updateCharityTotal($charity->charity_id);
-
-            return $contributor;
         });
 
-        return redirect()->route('contributions.receipt', $contributor->contribution_id);
-    }
-
-    public function receipt(string $id)
-    {
-        $contributor = Contributor::with(['student', 'charity.organization'])->findOrFail($id);
-
-        $breadcrumbs = [
-            [
-                'label' => $contributor->charity->charity_name,
-                'url' => route('charities.details', $contributor->charity->charity_id),
-            ],
-            [
-                'label' => 'Receipt',
-                'url' => route('contributions.receipt', $contributor->contribution_id),
-            ],
-        ];
-
-        return view('PaymentSuccess', compact('contributor', 'breadcrumbs'));
+        return redirect()
+            ->route('charities.details', $charity->charity_id)
+            ->with('success', 'Thank you, ' . $validated['first_name'] . '! Your donation has been received.');
     }
 
     private function updateCharityTotal(int $charityId)

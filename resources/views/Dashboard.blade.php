@@ -9,8 +9,17 @@
 
     {{-- PAGE HEADING --}}
     <div class="dashboard-heading">
-        <h2>Available Charities</h2>
-        <p>Discover and support charity initiatives.</p>
+        @if ($keyword !== '')
+            <h2>Search results for "{{ $keyword }}"</h2>
+            <p>
+                {{ $charities->count() }}
+                {{ \Illuminate\Support\Str::plural('charity', $charities->count()) }} found.
+                <a href="{{ route('dashboard') }}" class="clear-search">Clear search</a>
+            </p>
+        @else
+            <h2>Available Charities</h2>
+            <p>Discover and support charity initiatives.</p>
+        @endif
     </div>
 
     {{-- CHARITY LIST --}}
@@ -138,7 +147,13 @@
 
             <div class="empty-charity">
                 <h3>No charities found</h3>
-                <p>There are currently no available charities to display.</p>
+                <p>
+                    @if ($keyword !== '')
+                        Nothing matched your search. Try a different keyword.
+                    @else
+                        There are currently no available charities to display.
+                    @endif
+                </p>
             </div>
 
         @endforelse

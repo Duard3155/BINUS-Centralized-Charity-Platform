@@ -36,6 +36,7 @@ class CharityController extends Controller
             'organization_id' => 'required|integer|exists:organizations,organization_id',
             'charity_name' => 'required|string|max:255',
             'charity_type' => 'required|string|max:255',
+            'charity_website' => 'nullable|url|max:255',
             'charity_desc' => 'nullable|string',
             'charity_date_start' => 'required|date_format:Y-m-d',
             'charity_date_end' => 'required|date_format:Y-m-d',
@@ -81,6 +82,7 @@ class CharityController extends Controller
             'organization_id' => 'sometimes|required|integer|exists:organizations,organization_id',
             'charity_name' => 'sometimes|required|string|max:255',
             'charity_type' => 'sometimes|required|string|max:255',
+            'charity_website' => 'sometimes|nullable|url|max:255',
             'charity_desc' => 'sometimes|nullable|string',
             'charity_date_start' => 'sometimes|required|date_format:Y-m-d',
             'charity_date_end' => 'sometimes|required|date_format:Y-m-d',
@@ -113,23 +115,27 @@ class CharityController extends Controller
         ]);
     }
 
-    // Display the charity dashboard
+    // Display the charity dashboard (also handles the search bar)
     public function dashboard(Request $request)
     {
-        $charities = Charity::with('organization')
-            ->when($request->filled('q'), function ($query) use ($request) {
+        $keyword = trim((string) $request->query('q', ''));
 
-                $keyword = $request->q;
+        $charities = Charity::with('organization')
+            ->when($keyword !== '', function ($query) use ($keyword) {
 
                 $query->where(function ($q) use ($keyword) {
                     $q->where('charity_name', 'LIKE', "%{$keyword}%")
-                      ->orWhere('charity_desc', 'LIKE', "%{$keyword}%");
+                      ->orWhere('charity_desc', 'LIKE', "%{$keyword}%")
+                      ->orWhere('charity_type', 'LIKE', "%{$keyword}%")
+                      ->orWhereHas('organization', function ($org) use ($keyword) {
+                          $org->where('organization_name', 'LIKE', "%{$keyword}%");
+                      });
                 });
             })->latest()->get();
 
         $breadcrumbs = [];
 
-        return view('Dashboard', compact('charities','breadcrumbs'));
+        return view('Dashboard', compact('charities', 'breadcrumbs', 'keyword'));
     }
 
     // display individual charity details page

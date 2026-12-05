@@ -15,6 +15,11 @@ class Contributor extends Model
         'contributed_fund',
         'payment_status',
         'payment_method',
+        'donor_first_name',
+        'donor_last_name',
+        'donor_email',
+        'donor_phone',
+        'donor_message',
     ];
 
     public function student(): BelongsTo

@@ -112,6 +112,10 @@ class StudentController extends Controller
         ]);
     }
 
+    /**
+     * Show the student profile page.
+     * There is no login yet, so the active student is picked with the demo switcher.
+     */
     public function profile(Request $request)
     {
         $students = Student::orderBy('student_id')->get();
@@ -126,8 +130,8 @@ class StudentController extends Controller
         }
 
         $student = Student::with([
-            'contributors' => fn ($q) => $q->latest(),
-            'contributors.charity.organization',
+            'contributors' => fn ($query) => $query->latest(),
+            'contributors.charity',
         ])->findOrFail($activeId);
 
         $totalPaid = $student->contributors
@@ -137,13 +141,15 @@ class StudentController extends Controller
         $breadcrumbs = [
             [
                 'label' => 'Profile',
-                'url' => route('profile'),
             ],
         ];
 
-        return view('Profile', compact('student', 'students', 'totalPaid', 'breadcrumbs'));
+        return view('UserProfile', compact('student', 'students', 'totalPaid', 'breadcrumbs'));
     }
 
+    /**
+     * Save changes made on the profile page.
+     */
     public function updateProfile(Request $request, string $id)
     {
         $student = Student::findOrFail($id);
@@ -159,14 +165,16 @@ class StudentController extends Controller
             'student_profile_file' => 'nullable|image|max:2048',
         ]);
 
+        $photo = $student->student_profile;
+
         if ($request->hasFile('student_profile_file')) {
-            $validated['student_profile'] = $request->file('student_profile_file')->store('profiles', 'public');
+            $photo = $request->file('student_profile_file')->store('profiles', 'public');
         }
 
         $student->update([
             'student_name' => $validated['student_name'],
             'student_email' => $validated['student_email'],
-            'student_profile' => $validated['student_profile'] ?? $student->student_profile,
+            'student_profile' => $photo,
         ]);
 
         return redirect()

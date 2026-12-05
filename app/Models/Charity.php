@@ -18,6 +18,7 @@ class Charity extends Model
         'organization_id',
         'charity_name',
         'charity_type',
+        'charity_website',
         'charity_desc',
         'charity_date_start',
         'charity_date_end',
