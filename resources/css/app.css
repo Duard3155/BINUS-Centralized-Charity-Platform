@@ -675,3 +675,198 @@ body {
     flex: 1;
     width: 100%;
 }
+
+/* ===========================
+   CHARITY DETAILS & PAYMENT
+=========================== */
+
+.pay-wrapper {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 32px 6%;
+}
+
+.pay-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.pay-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.pay-form-group {
+    margin-bottom: 22px;
+}
+
+.pay-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.pay-input,
+.pay-select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+}
+
+.pay-input:focus,
+.pay-select:focus {
+    border-color: #2563EB;
+}
+
+.pay-input-prefix-wrap {
+    position: relative;
+}
+
+.pay-input-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.pay-input-with-prefix {
+    padding-left: 42px;
+}
+
+.pay-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pay-preset-btn {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pay-preset-btn.active {
+    border: 2px solid #2563EB;
+}
+
+.pay-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.pay-method-option input {
+    display: none;
+}
+
+.pay-method-card {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    cursor: pointer;
+    height: 100%;
+}
+
+.pay-method-option input:checked + .pay-method-card {
+    border: 2px solid #2563EB;
+}
+
+.pay-method-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.pay-method-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.pay-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-primary-blue {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary-blue:hover {
+    background-color: #1D4ED8;
+}
+
+.btn-secondary-outline {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.charity-hero-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.charity-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .pay-grid,
+    .pay-presets,
+    .pay-methods {
+        grid-template-columns: 1fr;
+    }
+}
