@@ -99,8 +99,8 @@
 
         {{-- RIGHT: CHARITY SUMMARY --}}
         <div class="pay-card">
-            @if ($charity->charity_hero)
-                <img src="{{ asset('storage/' . $charity->charity_hero) }}"
+            @if ($charity->hero_url)
+                <img src="{{ $charity->hero_url }}"
                      alt="{{ $charity->charity_name }}"
                      class="charity-hero-img"
                      onerror="this.style.display='none'">

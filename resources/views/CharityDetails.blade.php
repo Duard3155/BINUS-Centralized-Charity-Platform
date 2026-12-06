@@ -10,17 +10,19 @@
 @endphp
 
 <div class="pay-wrapper">
+
+    {{-- BANNER (shows the "no image" icon when the charity has no photo) --}}
+    <div class="charity-banner {{ $charity->hero_url ? '' : 'charity-banner-empty' }}">
+        @if ($charity->hero_url)
+            <img src="{{ $charity->hero_url }}" alt="{{ $charity->charity_name }}">
+        @else
+            <img src="{{ asset('images/no_img_icon.svg') }}" alt="No banner image" class="charity-banner-icon">
+        @endif
+    </div>
+
     <div class="pay-grid">
         {{-- LEFT: CHARITY INFO --}}
         <div class="pay-card">
-            @if ($charity->charity_hero)
-                <img src="{{ asset('storage/' . $charity->charity_hero) }}"
-                     alt="{{ $charity->charity_name }}"
-                     class="charity-hero-img"
-                     style="height: 260px;"
-                     onerror="this.style.display='none'">
-            @endif
-
             <span class="charity-badge">{{ $charity->charity_type }}</span>
             <h2 style="font-size: 26px; font-weight: 700; margin-bottom: 6px;">{{ $charity->charity_name }}</h2>
             <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">

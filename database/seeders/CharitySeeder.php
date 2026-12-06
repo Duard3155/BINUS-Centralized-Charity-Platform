@@ -54,7 +54,7 @@ class CharitySeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'organization_id' => 2,
+                'organization_id' => ,
                 'charity_name' => 'Ocean Cleanup Project',
                 'charity_type' => 'Environment',
                 'charity_desc' => 'Supporting beach cleanup and ocean waste reduction.',

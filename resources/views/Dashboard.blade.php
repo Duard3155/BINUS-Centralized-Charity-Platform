@@ -38,9 +38,9 @@
 
                             <div class="organization-logo">
 
-                                @if ($charity->organization?->organization_logo)
+                                @if ($charity->organization?->logo_url)
                                     <img
-                                        src="{{ asset('storage/' . $charity->organization->organization_logo) }}"
+                                        src="{{ $charity->organization->logo_url }}"
                                         alt="{{ $charity->organization->organization_name }}"
                                         onerror="this.onerror=null; this.src='{{ asset('images/no_img_icon.svg') }}';"
                                     >

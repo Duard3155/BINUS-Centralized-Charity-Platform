@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -25,6 +26,12 @@ class Charity extends Model
         'charity_target_fund',
         'charity_total_fund',
     ];
+
+    // $charity->hero_url -> banner image URL, or null if there is no image
+    public function getHeroUrlAttribute(): ?string
+    {
+        return ImageUrl::for($this->charity_hero);
+    }
 
     public function organization(): BelongsTo
     {
