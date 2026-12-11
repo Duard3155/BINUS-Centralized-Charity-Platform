@@ -24,3 +24,15 @@ Route::get('/contributions/{id}/receipt', [ContributorController::class, 'receip
 // Student profile
 Route::get('/profile', [StudentController::class, 'profile'])->name('profile');
 Route::put('/profile/{id}', [StudentController::class, 'updateProfile'])->name('profile.update');
+
+// For language
+Route::post('/language/{locale}', function ($locale) {
+    if (!in_array($locale, ['en', 'id'], true)) {
+        abort(404);
+    }
+
+    session(['locale' => $locale]);
+
+    return redirect()->back();
+})->name('language.switch');
+

@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'home' => 'Beranda',
+    'dashboard' => 'Dasbor',
+    'login' => 'Masuk',
+    'register' => 'Daftar',
+    'logout' => 'Keluar',
+    'back' => 'Kembali',
+    'save_changes' => 'Simpan Perubahan',
+    'search' => 'Cari',
+    'student' => 'Mahasiswa',
+    'unknown_organization' => 'Organisasi Tidak Diketahui',
+    'no_description' => 'Deskripsi tidak tersedia.',
+    'no_charities' => 'Donasi tidak ditemukan',
+    'no_charities_message' => 'Saat ini tidak ada donasi yang tersedia untuk ditampilkan.',
+    'student_fallback' => 'Mahasiswa',
+    'charity_fallback' => 'Donasi',
+    'not_available' => 'Tidak tersedia',
+    'organized_by' => 'Diselenggarakan oleh',
+    'target' => 'Target',
+    'receipt' => 'Kuitansi',
+    'status' => 'Status',
+    'amount_paid' => 'Jumlah Dibayar',
+    'payment_method' => 'Metode Pembayaran',
+];

@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Donate - ' . $charity->charity_name)
+@section('title', __('payment.page_title') . ' - ' . $charity->charity_name)
 
 @section('content')
 @php
@@ -11,8 +11,8 @@
 
 <div class="pay-wrapper">
     <div class="dashboard-heading">
-        <h2>Complete Your Contribution</h2>
-        <p>Support {{ $charity->charity_name }} by {{ $charity->organization->organization_name }}</p>
+        <h2>{{ __('payment.page_title') }}</h2>
+        <p>{{ __('payment.page_intro', ['charity' => $charity->charity_name, 'organization' => $charity->organization->organization_name]) }}</p>
     </div>
 
     <div class="pay-grid">
@@ -30,7 +30,7 @@
                 @csrf
 
                 <div class="pay-form-group">
-                    <label for="student_id" class="pay-label">Donor (Student)</label>
+                    <label for="student_id" class="pay-label">{{ __('payment.donor') }}</label>
                     <select name="student_id" id="student_id" required class="pay-select">
                         @foreach ($students as $student)
                             <option value="{{ $student->student_id }}" {{ old('student_id') == $student->student_id ? 'selected' : '' }}>
@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="pay-form-group">
-                    <label class="pay-label">Select Donation Amount (IDR)</label>
+                    <label class="pay-label">{{ __('payment.select_amount') }}</label>
                     <div class="pay-presets">
                         @foreach ([25000, 50000, 100000, 250000, 500000, 1000000] as $preset)
                             <button type="button" data-amount="{{ $preset }}" class="pay-preset-btn">
@@ -61,17 +61,17 @@
                                required
                                class="pay-input pay-input-with-prefix">
                     </div>
-                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">Minimum contribution: Rp 1.000</p>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">{{ __('payment.minimum') }}</p>
                 </div>
 
                 <div class="pay-form-group">
-                    <label class="pay-label">Payment Method</label>
+                    <label class="pay-label">{{ __('payment.payment_method') }}</label>
                     <div class="pay-methods">
                         @php
                             $methods = [
-                                ['value' => 'Bank Transfer', 'desc' => 'BCA / Mandiri Virtual Account'],
-                                ['value' => 'E-Wallet', 'desc' => 'GoPay / OVO / Dana'],
-                                ['value' => 'QRIS', 'desc' => 'Scan any QRIS app'],
+                                ['value' => 'Bank Transfer', 'desc' => __('payment.bank_transfer_desc')],
+                                ['value' => 'E-Wallet', 'desc' => __('payment.ewallet_desc')],
+                                ['value' => 'QRIS', 'desc' => __('payment.qris_desc')],
                             ];
                         @endphp
 
@@ -91,8 +91,8 @@
                 </div>
 
                 <div class="pay-actions">
-                    <a href="{{ route('charities.details', $charity->charity_id) }}" class="btn-secondary-outline">Back</a>
-                    <button type="submit" class="btn-primary-blue" style="flex: 1;">Confirm &amp; Pay Now</button>
+                    <a href="{{ route('charities.details', $charity->charity_id) }}" class="btn-secondary-outline">{{ __('payment.back') }}</a>
+                    <button type="submit" class="btn-primary-blue" style="flex: 1;">{{ __('payment.confirm_pay') }}</button>
                 </div>
             </form>
         </div>
@@ -109,7 +109,7 @@
             <span class="charity-badge">{{ $charity->charity_type }}</span>
             <h3 style="font-size: 18px; font-weight: 700;">{{ $charity->charity_name }}</h3>
             <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
-                Organized by {{ $charity->organization->organization_name }}
+                {{ __('general.organized_by') }} {{ $charity->organization->organization_name }}
             </p>
 
             <div class="charity-funding" style="margin-top: 16px;">
@@ -121,7 +121,7 @@
                     <div class="progress-fill" style="width: {{ $progress }}%;"></div>
                 </div>
                 <div class="funding-target">
-                    <span>Target</span>
+                    <span>{{ __('general.target') }}</span>
                     <span>Rp {{ number_format($charity->charity_target_fund, 0, ',', '.') }}</span>
                 </div>
             </div>
