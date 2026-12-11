@@ -14,9 +14,7 @@
         'Times New Roman', Times, serif;
 }
 
-/* =================================
-   LIGHT MODE
-================================= */
+/* LIGHT MODE  */
 
 :root {
     color-scheme: light;
@@ -48,9 +46,7 @@
 
 
 
-/* =================================
-   DARK MODE
-================================= */
+/* DARK MODE */
 
 :root[data-theme="dark"] {
     color-scheme: dark;
@@ -80,9 +76,7 @@
 
 
 
-/* =================================
-   HEADER ICONS
-================================= */
+/* HEADER ICONS */
 
 .theme-button {
     width: 48px;
@@ -116,9 +110,7 @@
     object-fit: contain;
 }
 
-/* ===========================
-   GENERAL
-=========================== */
+/* GENERAL */
 
 * {
     margin: 0;
@@ -133,13 +125,14 @@ body {
 }
 
 
-/* ===========================
-   HEADER - TOP SECTION
-=========================== */
+/* HEADER - TOP SECTION */
 
 .site-header {
     width: 100%;
     filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.3));
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .header-top {
@@ -189,9 +182,7 @@ body {
 }
 
 
-/* ===========================
-   HEADER - SEARCH AND PROFILE
-=========================== */
+/* HEADER - SEARCH AND PROFILE */
 
 .header-actions {
     display: flex;
@@ -256,9 +247,7 @@ body {
 }
 
 
-/* ===========================
-   HEADER - BREADCRUMB
-=========================== */
+/* HEADER - BREADCRUMB */
 
 .header-breadcrumb {
     min-height: 28px;
@@ -303,9 +292,7 @@ body {
 }
 
 
-/* ===========================
-   FOOTER
-=========================== */
+/* FOOTER */
 
 .site-footer {
     width: 100%;
@@ -359,9 +346,7 @@ body {
     font-size: 12px;
 }
 
-/* ===========================
-   DASHBOARD
-=========================== */
+/* DASHBOARD */
 
 .dashboard-container {
     width: 100%;
@@ -384,9 +369,7 @@ body {
     color: var(--text-secondary);
 }
 
-/* ===========================
-   CHARITY LIST
-=========================== */
+/* CHARITY LIST */
 
 .charity-list {
     display: flex;
@@ -395,9 +378,7 @@ body {
     width: 100%;
 }
 
-/* ===========================
-   CHARITY CARD
-=========================== */
+/* CHARITY CARD */
 
 .charity-card {
     display: flex;
@@ -432,9 +413,7 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
-/* ===========================
-   LEFT: ORGANIZATION
-=========================== */
+/* LEFT: ORGANIZATION */
 
 .charity-organization {
     width: 150px;
@@ -476,9 +455,7 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* ===========================
-   RIGHT: CHARITY INFORMATION
-=========================== */
+/* RIGHT: CHARITY INFORMATION */
 
 .charity-information {
     flex: 1;
@@ -512,9 +489,7 @@ body {
     color: var(--text-secondary);
 }
 
-/* ===========================
-   FUNDING PROGRESS
-=========================== */
+/* FUNDING PROGRESS */
 
 .charity-funding {
     margin-top: 8px;
@@ -564,9 +539,7 @@ body {
     color: var(--text-secondary);
 }
 
-/* ===========================
-   EMPTY STATE
-=========================== */
+/* EMPTY STATE */
 
 .empty-charity {
     padding: 50px 20px;
@@ -579,9 +552,7 @@ body {
     margin-bottom: 8px;
 }
 
-/* ===========================
-   RESPONSIVE DESIGN
-=========================== */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
 
@@ -652,9 +623,7 @@ body {
 }
 
 
-/* ===========================
-   MASTER LAYOUT
-=========================== */
+/* MASTER LAYOUT */
 
 html, body {
     min-height: 100%;
@@ -676,9 +645,7 @@ body {
     width: 100%;
 }
 
-/* ===========================
-   CHARITY DETAILS & PAYMENT
-=========================== */
+/* CHARITY DETAILS & PAYMENT */
 
 .pay-wrapper {
     max-width: 1050px;
@@ -869,4 +836,39 @@ body {
     .pay-methods {
         grid-template-columns: 1fr;
     }
+}
+
+/* LANGUAGE */
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--brand-blue);
+    border-radius: 7px;
+}
+
+.language-switcher form {
+    margin: 0;
+}
+
+.language-switcher button {
+    padding: 5px 9px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.language-switcher button.active {
+    background: var(--brand-blue);
+    color: #FFFFFF;
+}
+
+.language-switcher button:hover:not(.active) {
+    background: var(--bg-secondary);
 }

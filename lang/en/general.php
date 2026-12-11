@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'home' => 'Home',
+    'dashboard' => 'Dashboard',
+    'login' => 'Login',
+    'register' => 'Register',
+    'logout' => 'Logout',
+    'back' => 'Back',
+    'save_changes' => 'Save Changes',
+    'search' => 'Search',
+    'student' => 'Student',
+    'unknown_organization' => 'Unknown Organization',
+    'no_description' => 'No description available.',
+    'no_charities' => 'No charities found',
+    'no_charities_message' => 'There are currently no available charities to display.',
+    'student_fallback' => 'Student',
+    'charity_fallback' => 'Charity',
+    'not_available' => 'N/A',
+    'organized_by' => 'Organized by',
+    'target' => 'Target',
+    'receipt' => 'Receipt',
+    'status' => 'Status',
+    'amount_paid' => 'Amount Paid',
+    'payment_method' => 'Payment Method',
+];

@@ -1,10 +1,9 @@
-
 <header class="site-header">
 
     {{-- TOP SECTION --}}
     <div class="header-top">
 
-        {{-- LEFT: TITLE AND BINUS LOGO --}}
+        {{-- LEFT --}}
         <div class="header-brand">
             <h1>CHARITY HUB</h1>
 
@@ -19,64 +18,75 @@
             </div>
         </div>
 
-        {{-- RIGHT: SEARCH AND PROFILE --}}
-        <div class="header-actions">
-
+        {{-- RIGHT --}}
+        <div class="header-actions">       
+          
             <form action="{{ url('/') }}" method="GET" class="search-form">
                 <input
                     type="text"
                     name="q"
-                    placeholder="Search charities..."
+                    placeholder="{{ __('header.search_placeholder') }}"
                     value="{{ request('q') }}"
                 >
 
-                <button type="submit" aria-label="Search charities">
-                    <img
-                        src="{{ asset('images/search_icon.svg') }}"
-                        alt="Search"
-                    >
+                <button type="submit" aria-label="{{ __('header.search_aria') }}">
+                    <img src="{{ asset('images/search_icon.svg') }}" alt="{{ __('general.search') }}">
                 </button>
             </form>
 
-            <a href="{{ url('/profile') }}" class="profile-button">
-                <img
-                    src="{{ asset('images/user_icon.svg') }}"
-                    alt="User Profile"
-                >
+            <a href="{{ url('/profile') }}" class="profile-button" aria-label="{{ __('header.profile') }}">
+                <img src="{{ asset('images/user_icon.svg') }}" alt="{{ __('header.profile') }}">
             </a>
 
-            <!-- for light/dark mode -->
+            {{-- for light/dark mode --}}
             <button
                 type="button"
                 id="theme-toggle"
                 class="theme-button"
                 data-light-icon="{{ asset('images/light_icon.svg') }}"
                 data-dark-icon="{{ asset('images/dark_icon.svg') }}"
+                data-light-alt="{{ __('header.switch_to_light') }}"
+                data-dark-alt="{{ __('header.switch_to_dark') }}"
             >
                 <img
                     id="theme-icon"
                     src="{{ asset('images/dark_icon.svg') }}"
-                    alt="Switch to dark mode"
+                    alt="{{ __('header.switch_to_dark') }}"
                 >
             </button>
 
+            <div class="language-switcher" aria-label="Language selection">
+                <form action="{{ route('language.switch', 'id') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                        class="{{ app()->getLocale() === 'id' ? 'active' : '' }}"
+                        aria-pressed="{{ app()->getLocale() === 'id' ? 'true' : 'false' }}">
+                        ID
+                    </button>
+                </form>
+
+                <form action="{{ route('language.switch', 'en') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                        class="{{ app()->getLocale() === 'en' ? 'active' : '' }}"
+                        aria-pressed="{{ app()->getLocale() === 'en' ? 'true' : 'false' }}">
+                        EN
+                    </button>
+                </form>
+            </div>
+
         </div>
     </div>
-
 
     {{-- BOTTOM SECTION: BREADCRUMBS --}}
     <nav class="header-breadcrumb">
 
         <a href="{{ url('/') }}" class="breadcrumb-home">
-            <img
-                src="{{ asset('images/home_icon.svg') }}"
-                alt="Home"
-            >
-            <span>Home</span>
+            <img src="{{ asset('images/home_icon.svg') }}" alt="{{ __('general.home') }}">
+            <span>{{ __('general.home') }}</span>
         </a>
 
         @foreach (($breadcrumbs ?? []) as $breadcrumb)
-
             <span class="breadcrumb-separator">&gt;</span>
 
             @if (!empty($breadcrumb['url']))
@@ -88,7 +98,6 @@
                     {{ $breadcrumb['label'] }}
                 </span>
             @endif
-
         @endforeach
 
     </nav>

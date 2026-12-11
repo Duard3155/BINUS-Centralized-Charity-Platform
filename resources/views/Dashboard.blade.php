@@ -1,7 +1,6 @@
-
 @extends('layouts.master')
 
-@section('title', 'Dashboard - Charity Hub')
+@section('title', __('general.dashboard') . ' - Charity Hub')
 
 @section('content')
 
@@ -9,8 +8,8 @@
 
     {{-- PAGE HEADING --}}
     <div class="dashboard-heading">
-        <h2>Available Charities</h2>
-        <p>Discover and support charity initiatives.</p>
+        <h2>{{ __('dashboard.available') }}</h2>
+        <p>{{ __('dashboard.intro') }}</p>
     </div>
 
     {{-- CHARITY LIST --}}
@@ -28,16 +27,14 @@
             @endphp
 
             <a href="{{ route('charities.details', $charity->charity_id) }}" class="charity-card-link">
-                
+
                 <div class="charity-card">
 
                     {{-- LEFT: ORGANIZATION LOGO AND NAME --}}
                     <div class="charity-organization">
 
                         <div class="organization-logo">
-
                             <div class="organization-logo">
-
                                 @if ($charity->organization?->organization_logo)
                                     <img
                                         src="{{ asset('storage/' . $charity->organization->organization_logo) }}"
@@ -47,98 +44,70 @@
                                 @else
                                     <img
                                         src="{{ asset('images/no_img_icon.svg') }}"
-                                        alt="No organization logo"
+                                        alt="{{ __('general.unknown_organization') }}"
                                     >
                                 @endif
-
                             </div>
-
                         </div>
 
                         <span class="organization-name">
-                            {{ $charity->organization->organization_name ?? 'Unknown Organization' }}
+                            {{ $charity->organization->organization_name ?? __('general.unknown_organization') }}
                         </span>
 
                     </div>
 
-
                     {{-- RIGHT: CHARITY INFORMATION --}}
                     <div class="charity-information">
 
-                        {{-- TOP RIGHT: CHARITY DATES --}}
                         <div class="charity-card-top">
-
                             <span class="charity-date">
                                 {{ \Carbon\Carbon::parse($charity->charity_date_start)->format('d/m/Y') }}
                                 -
                                 {{ \Carbon\Carbon::parse($charity->charity_date_end)->format('d/m/Y') }}
                             </span>
-
                         </div>
 
-
-                        {{-- CHARITY NAME --}}
                         <h3 class="charity-name">
                             {{ $charity->charity_name }}
                         </h3>
 
-
-                        {{-- CHARITY DESCRIPTION --}}
                         <p class="charity-description">
-                            {{ $charity->charity_desc ?? 'No description available.' }}
+                            {{ $charity->charity_desc ?? __('general.no_description') }}
                         </p>
 
-
-                        {{-- FUNDING PROGRESS --}}
                         <div class="charity-funding">
 
                             <div class="funding-info">
-
-                                <span>Funds Collected</span>
+                                <span>{{ __('dashboard.funds_collected') }}</span>
 
                                 <span class="funding-collected">
                                     Rp {{ number_format($collected, 0, ',', '.') }}
                                 </span>
-
                             </div>
 
-
-                            {{-- PROGRESS BAR --}}
                             <div class="progress-track">
-
-                                <div
-                                    class="progress-fill"
-                                    style="width: {{ $progress }}%"
-                                ></div>
-
+                                <div class="progress-fill" style="width: {{ $progress }}%"></div>
                             </div>
 
-
-                            {{-- TARGET FUND --}}
                             <div class="funding-target">
-
                                 <span>
-                                    Target: Rp {{ number_format($target, 0, ',', '.') }}
+                                    {{ __('dashboard.target_prefix') }} Rp {{ number_format($target, 0, ',', '.') }}
                                 </span>
 
-                                <span>
-                                    {{ number_format($progress, 1) }}%
-                                </span>
-
+                                <span>{{ number_format($progress, 1) }}%</span>
                             </div>
 
                         </div>
 
                     </div>
-
                 </div>
             </a>
 
         @empty
 
             <div class="empty-charity">
-                <h3>No charities found</h3>
-                <p>There are currently no available charities to display.</p>
+                <h3>{{ __('dashboard.empty_title') }}</h3>
+                <p>{{ __('dashboard.empty_message') }}</p>
             </div>
 
         @endforelse

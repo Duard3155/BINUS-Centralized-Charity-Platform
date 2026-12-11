@@ -1,4 +1,3 @@
-
 <footer class="site-footer">
 
     <div class="footer-content">
@@ -7,41 +6,29 @@
         <div class="footer-about">
             <h3>CHARITY HUB</h3>
 
-            <p>
-                Charity Hub is a centralized charity platform
-                supported by BINUS University, allowing students
-                to discover and contribute to various charity
-                initiatives.
-            </p>
+            <p>{{ __('footer.description') }}</p>
         </div>
-
 
         {{-- CONTACT INFORMATION --}}
         <div class="footer-contact">
-            <h3>Contact Us</h3>
+            <h3>{{ __('footer.contact_title') }}</h3>
 
-            <p>
-                For questions, assistance, or further information
-                about the platform, please contact the platform
-                administrator.
-            </p>
+            <p>{{ __('footer.contact_description') }}</p>
         </div>
-
 
         {{-- ADDITIONAL LINKS --}}
         <div class="footer-links">
-            <h3>Quick Links</h3>
+            <h3>{{ __('footer.quick_links') }}</h3>
 
-            <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/profile') }}">User Profile</a>
+            <a href="{{ url('/') }}">{{ __('general.home') }}</a>
+            <a href="{{ url('/profile') }}">{{ __('header.profile') }}</a>
         </div>
 
     </div>
 
     <div class="footer-bottom">
         <p>
-            &copy; {{ date('Y') }} Charity Hub - BINUS University.
-            All Rights Reserved.
+            &copy; {{ date('Y') }} {{ __('footer.copyright') }}
         </p>
     </div>
 
