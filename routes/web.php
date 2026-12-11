@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CharityController;
 use App\Http\Controllers\ContributorController;
-use App\Http\Controllers\OrginaztionController;
 use App\Http\Controllers\StudentController;
 
 

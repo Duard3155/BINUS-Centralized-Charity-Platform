@@ -46,7 +46,7 @@ class CharitySeeder extends Seeder
                 'charity_type' => 'Environment',
                 'charity_desc' => 'Raising funds for tree planting and environmental conservation.',
                 'charity_date_start' => '2026-12-20',
-                'charity_date_end' => '2027-1-20',
+                'charity_date_end' => '2027-01-20',
                 'charity_hero' => 'charities/tree-planting.jpg',
                 'charity_target_fund' => 7500000,
                 'charity_total_fund' => 0,
