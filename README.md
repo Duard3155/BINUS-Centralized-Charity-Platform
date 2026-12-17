@@ -1,4 +1,4 @@
-# Binus Centralized Charity Platform
+# Binus Centralized Charity Hub Platform
 -> A charity hub website where binusian students can contribute to different charities
 
 ## Objective
