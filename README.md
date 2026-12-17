@@ -1,5 +1,5 @@
 # Binus Centralized Charity Hub Platform
--> A charity hub website where binusian students can contribute to different charities
+A charity hub website where binusian students can contribute to different charities
 
 ## Objective
 We made a charity hub website to help charity organizer reach to BINUS students more effectively. By having a central hub for charities, BINUS student can contribute to those charities that is also helped by the BINUS as the main administrator.
