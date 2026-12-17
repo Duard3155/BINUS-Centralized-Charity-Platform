@@ -1,25 +1,45 @@
-# 5th Semester Web Programming Group Project
+# Binus Centralized Charity Platform
+-> A charity hub website where binusian students can contribute to different charities
+
+## Objective
+We made a charity hub website to help charity organizer reach to BINUS students more effectively. By having a central hub for charities, BINUS student can contribute to those charities that is also helped by the BINUS as the main administrator.
+
+## Features:
+- User can register or login as admin or student.
+- User can update their information in the profile page
+- User can view multiple charity events that is currently active.
+- User can search specific charity based on the keyword provided.
+- Student can contribute to the charity by paying with fund that they choose. The contribution will be saved inside the database with their account and can be viewed on the profile page.
+- The charity's total collected fund can be seen as a progress bar. 
+- Admin can create, update, and delete organizations and charity events
+
+## Pages
+- Dashboard page: the main hub where multiple charities can be viewed.
+- Profile page: the user's page to view and update the information.
+- Charity Details page: the charity's information and a button to lead to the payment page.
+- Payment Page: the payment page for logged in user to fund the charity.
+- Receipt Page: the receipt page which will appeared after paying successfully 
+- SignUp/Login Page: the register or login page for the users
+
+## How To Setup:
+1. Open XAMPP Control Panel
+2. Start both Apache and MySQL
+3. Navigate to explorer > htdocs 
+4. In terminal, git clone https://github.com/Duard3155/BINUS-Centralized-Charity-Platform.git
+5. php artisan migrate
+6. php artisan serve
+7. npm run dev
+
+In order to make the data appear, do the following in a separate terminal to seed the data into the local MySQL database:
+
+1. php artisan db:seed
+2. php artisan storage:link (connects those sample datas from public/storage to storage/app/public so it allows images to be accessed through the browser)
+
+Table Relationships:
+https://docs.google.com/document/d/1zXSMOtGaru2Mc7tcaSyE9tp-clX6MZah9u1dB4OcQ0E/edit?usp=sharing
 
 Group Members : 
 - Georgius Brandon Oswaldo Cahyadi  - 2802407465
 - Duard Elbert                      - 2802405642
 - Daniel Amarta                     - 2802500524
 - Devin Farrel                      - 2802525792
-
-## Web Project Topic:
-Binus Centralized Charity Platform
--> A charity hub website where binusian students can contribute to different charities
-
-Table Relations:
-https://docs.google.com/document/d/1zXSMOtGaru2Mc7tcaSyE9tp-clX6MZah9u1dB4OcQ0E/edit?usp=sharing
-
-## How To Setup:
-Only for appearing the data so it can be seeded to your local phpmyadmin
-
-1. php artisan migrate
-
-2. php artisan db:seed
-
-3. php artisan storage:link (connects those sample datas from public/storage to storage/app/public so it allows images to be accessed through the browser)
-
-the location for image samples like logo, student profile, and charity hero is on storage/public/charities, /profiles, /organizations

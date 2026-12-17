@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+// use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Student extends Model
+class Student extends Authenticatable
 {
     protected $primaryKey = 'student_id';
 
-    protected $hidden = ['password'];
+    protected $table = 'students';
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
 
     protected $fillable = [
         'student_name',
