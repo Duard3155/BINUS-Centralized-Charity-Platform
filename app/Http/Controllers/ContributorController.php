@@ -134,7 +134,7 @@ class ContributorController extends Controller
     public function paymentPage(string $id)
     {
         $charity = Charity::with('organization')->findOrFail($id);
-        $students = Student::orderBy('student_name')->get();
+        $student = request()->user('student');
 
         $breadcrumbs = [
             [
@@ -147,7 +147,7 @@ class ContributorController extends Controller
             ],
         ];
 
-        return view('Payment', compact('charity', 'students', 'breadcrumbs'));
+        return view('Payment', compact('charity', 'student', 'breadcrumbs'));
     }
 
     public function processPayment(Request $request, string $id)
@@ -155,14 +155,16 @@ class ContributorController extends Controller
         $charity = Charity::findOrFail($id);
 
         $validated = $request->validate([
-            'student_id' => 'required|integer|exists:students,student_id',
             'contributed_fund' => 'required|numeric|min:1000|max:9999999999999.99',
             'payment_method' => 'required|in:Bank Transfer,E-Wallet,QRIS',
         ]);
 
-        $contributor = DB::transaction(function () use ($validated, $charity) {
+        // Get the authenticated student
+        $student = $request->user('student');
+
+        $contributor = DB::transaction(function () use ($validated, $charity, $student) {
             $contributor = Contributor::create([
-                'student_id' => $validated['student_id'],
+                'student_id' => $student->student_id,
                 'charity_id' => $charity->charity_id,
                 'contributed_fund' => $validated['contributed_fund'],
                 'payment_method' => $validated['payment_method'],
@@ -179,7 +181,9 @@ class ContributorController extends Controller
 
     public function receipt(string $id)
     {
-        $contributor = Contributor::with(['student', 'charity.organization'])->findOrFail($id);
+        $contributor = Contributor::with(['student', 'charity.organization'])
+            ->where('student_id', request()->user('student')->student_id)
+            ->findOrFail($id);
 
         $breadcrumbs = [
             [

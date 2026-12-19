@@ -114,21 +114,14 @@ class StudentController extends Controller
 
     public function profile(Request $request)
     {
-        $students = Student::orderBy('student_id')->get();
+        // Get the currently authenticated student
+        $student = $request->user('student');
 
-        $activeId = $request->query(
-            'student_id',
-            session('active_student_id', $students->first()?->student_id)
-        );
-
-        if ($request->filled('student_id')) {
-            session(['active_student_id' => $activeId]);
-        }
-
-        $student = Student::with([
+        // Retrieve only this student's contributions
+        $student->load([
             'contributors' => fn ($q) => $q->latest(),
             'contributors.charity.organization',
-        ])->findOrFail($activeId);
+        ]);
 
         $totalPaid = $student->contributors
             ->where('payment_status', 'paid')
@@ -141,12 +134,21 @@ class StudentController extends Controller
             ],
         ];
 
-        return view('Profile', compact('student', 'students', 'totalPaid', 'breadcrumbs'));
+        return view('Profile', compact(
+            'student',
+            'totalPaid',
+            'breadcrumbs'
+        ));
     }
 
     public function updateProfile(Request $request, string $id)
     {
-        $student = Student::findOrFail($id);
+        $student = $request->user('student');
+
+        // Prevent editing another student's account
+        if ((int) $student->student_id !== (int) $id) {
+            abort(403);
+        }
 
         $validated = $request->validate([
             'student_name' => 'required|string|max:255',

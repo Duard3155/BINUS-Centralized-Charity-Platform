@@ -34,8 +34,21 @@
                 </button>
             </form>
 
-            <a href="{{ url('/profile') }}" class="profile-button" aria-label="{{ __('header.profile') }}">
-                <img src="{{ asset('images/user_icon.svg') }}" alt="{{ __('header.profile') }}">
+            @php
+                $loggedInStudent = Auth::guard('student')->check();
+                $loggedInAdmin = Auth::guard('admin')->check();
+            @endphp
+
+            <a href="{{ $loggedInStudent
+                    ? route('profile')
+                    : ($loggedInAdmin ? route('admin.dashboard') : route('login')) }}"
+                class="profile-button"
+                aria-label="{{ __('header.profile') }}">
+
+                <img
+                    src="{{ asset('images/user_icon.svg') }}"
+                    alt="{{ __('header.profile') }}"
+                >
             </a>
 
             {{-- for light/dark mode --}}
