@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Charity;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Organization;
+use Illuminate\Support\Facades\Storage;
+
 
 class CharityController extends Controller
 {

@@ -29,15 +29,18 @@
             <form action="{{ route('charities.pay.store', $charity->charity_id) }}" method="POST">
                 @csrf
 
+                {{-- AUTHENTICATED DONOR --}}
                 <div class="pay-form-group">
-                    <label for="student_id" class="pay-label">{{ __('payment.donor') }}</label>
-                    <select name="student_id" id="student_id" required class="pay-select">
-                        @foreach ($students as $student)
-                            <option value="{{ $student->student_id }}" {{ old('student_id') == $student->student_id ? 'selected' : '' }}>
-                                {{ $student->student_name }} ({{ $student->student_email }})
-                            </option>
-                        @endforeach
-                    </select>
+
+                    <label class="pay-label">{{ __('payment.donor') }}</label>
+
+                    <input
+                        type="text"
+                        value="{{ $student->student_name }} ({{ $student->student_email }})"
+                        class="pay-input"
+                        disabled
+                    >
+
                 </div>
 
                 <div class="pay-form-group">

@@ -20,6 +20,7 @@ We made a charity hub website to help charity organizer reach to BINUS students 
 - Payment Page: the payment page for logged in user to fund the charity.
 - Receipt Page: the receipt page which will appeared after paying successfully 
 - SignUp/Login Page: the register or login page for the users
+- Admin Dashboard page: a dashboard for admins to manage the charities and organization
 
 ## How To Setup:
 1. Open XAMPP Control Panel
@@ -34,6 +35,15 @@ In order to make the data appear, do the following in a separate terminal to see
 
 1. php artisan db:seed
 2. php artisan storage:link (connects those sample datas from public/storage to storage/app/public so it allows images to be accessed through the browser)
+
+## How to login using dummy accounts:
+Login as admin
+username: admin@gmail.com
+password: admin123
+
+Login as student
+username: john@binus.ac.id
+password: password123
 
 Table Relationships:
 https://docs.google.com/document/d/1zXSMOtGaru2Mc7tcaSyE9tp-clX6MZah9u1dB4OcQ0E/edit?usp=sharing

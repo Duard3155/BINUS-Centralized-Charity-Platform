@@ -10,16 +10,18 @@
             <p>{{ __('profile.intro') }}</p>
         </div>
 
-        {{-- TEMPORARY DEMO SWITCHER (remove once Login is built) --}}
-        <form action="{{ route('profile') }}" method="GET" style="display: flex; align-items: center; gap: 8px;">
-            <label for="switch_student" style="font-size: 13px; color: var(--text-secondary);">{{ __('profile.demo_account') }}</label>
-            <select name="student_id" id="switch_student" class="pay-select" style="width: auto;" onchange="this.form.submit()">
-                @foreach ($students as $item)
-                    <option value="{{ $item->student_id }}" {{ $item->student_id === $student->student_id ? 'selected' : '' }}>
-                        {{ $item->student_name }}
-                    </option>
-                @endforeach
-            </select>
+        {{-- LOGOUT BUTTON --}}
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+
+            <button
+                type="submit"
+                class="btn-secondary-outline"
+                style="color: #DC2626; border-color: #DC2626;"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
         </form>
     </div>
 
