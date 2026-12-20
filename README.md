@@ -8,9 +8,6 @@ Note:
 
 Since we used a free web host EthioDeploy, the website link will go to sleep after a period of inactivity. Please contact us if that happens so we can activate it again.
 
-note: 
-since we used a free web host EthioDeploy, the website link will go to sleep after a period of inactivity. Please contact us if that happens
-
 ## Objective
 We made a charity hub website to help charity organizer reach to BINUS students more effectively. By having a central hub for charities, BINUS student can contribute to those charities that is also helped by the BINUS as the main administrator.
 
