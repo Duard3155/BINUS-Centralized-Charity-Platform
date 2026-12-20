@@ -1,7 +1,7 @@
 # Binus Centralized Charity Hub Platform
 A charity hub website where binusian students can contribute to different charities
 
-## Publshed Website Link
+## Published Website Link
 https://binus-centralized-charity-platform.ethiodeploy.app 
 
 Note: 
